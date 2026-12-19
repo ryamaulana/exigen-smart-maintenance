@@ -55,7 +55,8 @@ EXIGEN-PREDICTIVE-MAINTENANCE/
 │   ├── monitoring/             # Script pemantauan performa model & data drift
 │   ├── web/                    # Endpoint API komunikasi dengan Frontend
 │   └── predict.py              # Orchestrator & Inference Engine gabungan
-├── requirements.txt            # Dependensi library Python
+├── requirements.txt            # Dependensi untuk menjalankan API (Production)
+├── requirements-train.txt      # Dependensi untuk training & riset model (Development)
 └── README.md                   # Dokumentasi Utama
 ```
 
@@ -75,6 +76,9 @@ source venv/bin/activate  # Untuk Linux/Mac
 venv\\Scripts\\activate     # Untuk Windows
 
 pip install -r requirements.txt
+
+# Atau untuk kebutuhan training & riset model:
+pip install -r requirements-train.txt
 ```
 
 👥 The Exigen Team (Group 2)

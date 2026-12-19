@@ -1,15 +1,21 @@
 import os
 import time
-import torch
 import joblib
 from faster_whisper import WhisperModel, download_model
 from ml_models.ticketing.utils import super_clean_text
+
+# Cek ketersediaan GPU secara aman tanpa mewajibkan PyTorch terinstal
+try:
+    import torch
+    has_cuda = torch.cuda.is_available()
+except ImportError:
+    has_cuda = False
 
 class ExigenInferenceEngine:
     def __init__(self):
         self.model_nlp_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../models/ticketing/ticket_v1.1.1_tfidf.pkl"))
         self.whisper_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../models/whisper-medium"))
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = "cuda" if has_cuda else "cpu"
         
         # 1. Load Model NLP Tiket Pintar
         if os.path.exists(self.model_nlp_path):

@@ -186,7 +186,7 @@ def main():
                'Kategori', 'Sub Kategori', 'Tipe', 'Merek', 'Tingkat Kekritisan',
                'Frekuensi_Hari', 'Complaint_Velocity', 'Cost_Deviation_Ratio', 'Age_At_Complaint']
     
-    print("\n=== TRAINING RANDOM FOREST RUL PURE (DENGAN HYPERPARAMETER TUNING) ===")
+    print("\n=== TRAINING RANDOM FOREST RUL ===")
     kat_cols = ['Kategori', 'Sub Kategori', 'Tipe', 'Merek', 'Tingkat Kekritisan']
     
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
